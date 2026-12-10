@@ -3,6 +3,8 @@
 
   "image": "ghcr.io/hm-aemy/librelane-base-image:latest",
 
+  "runArgs": ["--platform=linux/amd64"],
+
   "remoteUser": "ubuntu",
   "containerUser": "root",
   "updateRemoteUserUID": true,
