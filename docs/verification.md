@@ -54,6 +54,8 @@ surfer
 ```
 
 > **Note** Surfer is having problems in MacOS, if you are in MacOS please use ```gtkwave``` instead of surfer until we fix the problem c:
+>
+> Surfer also runs directly on the Mac: install it with `brew install surfer` and open the waveform file in a terminal on the Mac, outside the container.
 
 The Surfer waveform viewer should open in a graphical window.
 
