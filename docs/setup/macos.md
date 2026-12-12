@@ -4,7 +4,7 @@ This guide explains how to set up the Design Your Chip 2027 development environm
 
 The environment uses Docker Desktop to run Linux-based EDA tools. Graphical applications are displayed on the macOS desktop through XQuartz.
 
-Both Apple Silicon and Intel Macs are supported. The Docker image is available natively for both architectures.
+Both Apple Silicon and Intel Macs are supported. The container uses the x86-64 (amd64) image on both. On Apple Silicon, Docker Desktop runs it with Rosetta. The arm64 image is not used: it contains x86-64 tools that do not work there, for example Bender and the cocotb libraries of the OSS CAD Suite.
 
 **Status:** Under testing.
 
@@ -40,6 +40,18 @@ Start Docker Desktop and verify that Docker is running:
 ```bash
 docker info
 ```
+
+On Apple Silicon, keep the option **Use Rosetta for x86_64/amd64 emulation on Apple Silicon** enabled in the settings of Docker Desktop.
+
+### Download the Docker Image
+
+Download the image before you start the container for the first time, and again whenever the image has been updated. It is several gigabytes.
+
+```bash
+docker pull --platform linux/amd64 ghcr.io/hm-aemy/librelane-base-image:latest
+```
+
+On Apple Silicon, `--platform linux/amd64` is required: without it, `docker pull` downloads the arm64 image. If an older image is still on your Mac, the first start of the container can fail with `An error occurred setting up the container`. Download the image as shown above, remove the stopped container in Docker Desktop, and start again.
 
 ## 2. Install and Configure XQuartz
 
@@ -153,6 +165,8 @@ Both approaches use the same Docker image and development tools.
 Once the development container is running, follow the **[Verification Guide](../verification.md)** to verify the digital design tools, LibreLane, and graphical applications.
 
 Graphical applications should appear on the macOS desktop as XQuartz windows.
+
+Inside the container, `uname -m` prints `x86_64`, also on Apple Silicon. If it prints `aarch64`, the container was created from an older configuration: update the repository and rebuild the container.
 
 ### Troubleshooting
 
